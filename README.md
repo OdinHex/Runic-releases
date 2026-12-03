@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.svg" alt="Runic" width="480"></p>
+
 # Runic releases
 
 Signed release builds of **Runic**, a media and IPTV player for Android TV, Google TV and Android phones.
