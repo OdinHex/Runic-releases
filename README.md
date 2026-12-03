@@ -2,7 +2,7 @@
 
 # Runic releases
 
-Signed release builds of **Runic** for Android TV, Google TV and Android phones. About Runic: **https://odinhex.github.io/Runic-Media/**
+Signed release builds of **Runic** for Android TV, Google TV and Android phones. About Runic: **https://odinhex.github.io/RunicPlayer/**
 
 ## Install
 
