@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Runic · Media servers and live TV for Android TV</title>
+<meta name="description" content="Runic brings your Plex and Silo libraries and your IPTV playlists into one app for Android TV, Google TV and Android phones.">
+<meta property="og:title" content="Runic">
+<meta property="og:description" content="Your media servers and live TV, in one app for Android TV, Google TV and Android phones.">
+<meta name="theme-color" content="#120F22">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#0d0a1a;--bg2:#120f22;--panel:#181430;--edge:rgba(200,180,255,.12);
+  --ink:#f1ecff;--mute:#a59fc2;--v1:#f6a8ff;--v2:#7c6bff;--live:#ffb36b;
+  --grad:linear-gradient(135deg,var(--v1),var(--v2));
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,20px,env(safe-area-inset-left,0px));padding-right:max(5vw,20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.08}
+h2{font-size:clamp(30px,4vw,44px);font-weight:700}
+h3{font-size:19px;font-weight:650;letter-spacing:-.01em}
+p{margin:0}
+.mute{color:var(--mute)}
+section{padding-block:clamp(64px,9vw,120px)}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:60ch;margin-top:16px}
+
+/* nav */
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(13,10,26,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--edge)}
+nav.top .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;text-decoration:none;letter-spacing:.02em}
+.brand img{width:30px;height:30px}
+nav.top .links{display:flex;gap:24px;margin-left:auto;font-size:15px}
+nav.top .links a{color:var(--mute);text-decoration:none}
+nav.top .links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:14px;font-weight:650;text-decoration:none;font-size:16px;transition:transform .15s,filter .2s,border-color .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--grad);color:#150c2e}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{border:1px solid var(--edge);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--v1)}
+.btn.small{padding:8px 16px;font-size:14px;border-radius:11px}
+
+/* hero */
+.hero{position:relative;padding-top:clamp(56px,8vw,96px);padding-bottom:0;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;background:radial-gradient(50% 45% at 75% 20%,rgba(124,107,255,.28),transparent 70%),radial-gradient(40% 40% at 10% 0%,rgba(246,168,255,.16),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative}
+.hero h1{font-size:clamp(44px,7vw,84px);font-weight:750;max-width:14ch}
+.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero .note{margin-top:14px;font-size:14px;color:var(--mute)}
+
+/* tv mock */
+.tv{margin-top:clamp(48px,7vw,80px);border-radius:22px 22px 0 0;border:1px solid var(--edge);border-bottom:0;background:#0a0816;padding:14px 14px 0;box-shadow:0 -30px 80px -40px rgba(124,107,255,.5)}
+.screen{border-radius:12px 12px 0 0;overflow:hidden;background:linear-gradient(180deg,#151129,#0e0b1d);display:grid;grid-template-columns:64px 1fr;aspect-ratio:16/7.2;min-height:280px}
+.rail{background:rgba(255,255,255,.03);display:flex;flex-direction:column;align-items:center;gap:18px;padding-top:18px}
+.rail i{width:22px;height:22px;border-radius:7px;background:rgba(255,255,255,.12)}
+.rail i:first-child{background:var(--grad)}
+.ui{padding:22px 26px;display:grid;grid-template-rows:auto auto 1fr;gap:14px;overflow:hidden}
+.ui .hero-card{border-radius:14px;height:clamp(80px,12vw,150px);background:linear-gradient(100deg,rgba(14,11,29,.95) 30%,rgba(14,11,29,.2)),linear-gradient(135deg,#5a3fd6,#c66bd9 55%,#ffb36b);padding:16px 20px;display:flex;flex-direction:column;justify-content:flex-end}
+.ui .hero-card b{font-size:clamp(14px,1.8vw,22px)}
+.ui .hero-card small{color:var(--mute);font-size:12px}
+.row-label{font-size:12px;color:var(--mute);font-weight:600}
+.posters{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+.posters div{aspect-ratio:2/3;border-radius:8px;position:relative;overflow:hidden}
+.posters div::after{content:"";position:absolute;left:8%;right:8%;bottom:6%;height:3px;border-radius:2px;background:rgba(255,255,255,.18)}
+.posters div.p::before{content:"";position:absolute;left:8%;bottom:6%;height:3px;width:55%;border-radius:2px;background:var(--v1);z-index:1}
+
+/* works with */
+.works{padding-block:44px;border-block:1px solid var(--edge);background:var(--bg2)}
+.works .wrap{display:flex;align-items:center;gap:14px 28px;flex-wrap:wrap;justify-content:center}
+.works span{color:var(--mute);font-weight:600;font-size:15px}
+.works .label{color:var(--ink);font-weight:650}
+
+/* features */
+.feat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:48px}
+.card{background:var(--panel);border:1px solid var(--edge);border-radius:20px;padding:28px}
+.card .ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:rgba(246,168,255,.1);margin-bottom:18px}
+.card .ico svg{width:24px;height:24px;stroke:var(--v1);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card p{color:var(--mute);margin-top:8px;font-size:16px}
+.card ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:7px;font-size:15px}
+.card li{padding-left:22px;position:relative}
+.card li::before{content:"";position:absolute;left:2px;top:.62em;width:10px;height:2px;border-radius:2px;background:var(--grad)}
+
+/* guide band */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,5vw,72px);align-items:center}
+.guide{background:var(--panel);border:1px solid var(--edge);border-radius:20px;padding:18px;font-size:13px;overflow:hidden}
+.g-head{display:grid;grid-template-columns:96px repeat(4,minmax(0,1fr));color:var(--mute);font-weight:600;padding:0 0 10px}
+.g-row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px;margin-top:6px}
+.g-ch{background:rgba(255,255,255,.04);border-radius:9px;padding:9px 10px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-progs{display:flex;gap:6px}
+.g-progs div{background:rgba(255,255,255,.05);border-radius:9px;padding:9px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-progs div.now{background:rgba(124,107,255,.22);box-shadow:inset 3px 0 0 var(--v2)}
+.g-progs div.cu{color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chips span{border:1px solid var(--edge);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--mute)}
+
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:48px}
+.stage{border-radius:20px;padding:28px;border:1px solid var(--edge);background:var(--panel)}
+.stage .tag{display:inline-block;font-size:13px;font-weight:700;padding:4px 12px;border-radius:99px;margin-bottom:16px}
+.stage.now .tag{background:var(--grad);color:#150c2e}
+.stage.next .tag{background:rgba(124,107,255,.2);color:#cfc7ff}
+.stage.later .tag{background:rgba(255,255,255,.07);color:var(--mute)}
+.stage ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.stage li b{display:block;font-weight:650}
+.stage li span{color:var(--mute);font-size:15px}
+
+/* install */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px;counter-reset:s}
+.step{counter-increment:s;padding:26px;border-radius:20px;border:1px solid var(--edge);background:var(--panel)}
+.step::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--grad);color:#150c2e;font-weight:750;margin-bottom:16px}
+.step p{color:var(--mute);margin-top:6px;font-size:16px}
+code{font:14px ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(255,255,255,.07);padding:2px 7px;border-radius:6px;overflow-wrap:anywhere}
+
+.closing{text-align:center;background:radial-gradient(60% 80% at 50% 0%,rgba(124,107,255,.22),transparent 70%)}
+.closing img{width:84px;height:84px;margin-bottom:22px}
+.closing .lead{margin-inline:auto}
+.closing .btn{margin-top:30px}
+footer{border-top:1px solid var(--edge);padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+
+@media (max-width:960px){
+  .feat-grid,.road,.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .split{grid-template-columns:minmax(0,1fr)}
+  .posters{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .posters div:nth-child(n+7){display:none}
+}
+@media (max-width:640px){
+  nav.top .links{display:none}
+  nav.top .btn{margin-left:auto}
+  .feat-grid,.road,.steps{grid-template-columns:minmax(0,1fr)}
+  .screen{grid-template-columns:40px 1fr;aspect-ratio:auto}
+  .ui{padding:14px}
+  .posters{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .posters div:nth-child(n+5){display:none}
+  .g-head{grid-template-columns:76px repeat(2,minmax(0,1fr))}
+  .g-head span:nth-child(n+4){display:none}
+  .g-row{grid-template-columns:76px minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/logo.svg" alt="">Runic</a>
+    <div class="links"><a href="#features">Features</a><a href="#live">Live TV</a><a href="#roadmap">Roadmap</a><a href="#install">Install</a></div>
+    <a class="btn primary small" href="https://github.com/OdinHex/Runic-releases/releases">Download</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Your servers and live TV, <span>in one place.</span></h1>
+    <p class="lead">Runic brings your Plex and Silo libraries and your IPTV playlists together in one fast, focused player for Android TV, Google TV and Android phones.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/OdinHex/Runic-releases/releases">Download for Android</a>
+      <a class="btn ghost" href="#roadmap">See what’s coming</a>
+    </div>
+    <p class="note">Free · One APK for TV and phone · Updates itself</p>
+
+    <div class="tv" aria-hidden="true">
+      <div class="screen">
+        <div class="rail"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="ui">
+          <div class="hero-card"><small>Continue watching · Silo</small><b>Pick up where you left off</b></div>
+          <div class="row-label">On Deck across all your servers</div>
+          <div class="posters"><div class="p" style="background:linear-gradient(160deg,hsl(262 60% 55%),hsl(300 55% 28%))"></div><div class="p" style="background:linear-gradient(160deg,hsl(200 60% 55%),hsl(250 55% 28%))"></div><div class="p" style="background:linear-gradient(160deg,hsl(320 60% 55%),hsl(20 55% 28%))"></div><div style="background:linear-gradient(160deg,hsl(170 60% 55%),hsl(220 55% 28%))"></div><div style="background:linear-gradient(160deg,hsl(28 60% 55%),hsl(340 55% 28%))"></div><div style="background:linear-gradient(160deg,hsl(240 60% 55%),hsl(280 55% 28%))"></div><div style="background:linear-gradient(160deg,hsl(190 60% 55%),hsl(140 55% 28%))"></div><div style="background:linear-gradient(160deg,hsl(290 60% 55%),hsl(330 55% 28%))"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="works">
+  <div class="wrap">
+    <span class="label">Works with</span>
+    <span>Plex</span><span>Silo</span><span>Xtream Codes</span><span>M3U &amp; XMLTV</span><span>MDBList</span><span>TMDB</span><span>Overseerr</span><span>Jellyseerr</span><span>Google TV</span>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Everything you watch, one home screen</h2>
+    <p class="lead">Connect as many servers and playlists as you like. Runic merges them into one library, one Continue Watching row and one search.</p>
+    <div class="feat-grid">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg></div>
+        <h3>Media servers</h3>
+        <p>Plex and Silo side by side, signed in with a code on your phone.</p>
+        <ul><li>Merged libraries across servers</li><li>On Deck, Watchlist and Recommended in one place</li><li>Plex Home users and Silo profiles</li></ul>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M10 9l4 2-4 2z"/></svg></div>
+        <h3>Smart playback</h3>
+        <p>Direct play whenever your device can handle it, server transcoding only when it can’t.</p>
+        <ul><li>Skip intro and credits, auto-play next</li><li>Frame-rate matching on TVs</li><li>HDR and surround aware</li></ul>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></div>
+        <h3>Watch history sync</h3>
+        <p>Two-way watched sync and live scrobbling with MDBList, with you in charge of conflicts.</p>
+        <ul><li>Most recent wins, server wins or MDBList wins</li><li>Choose which servers take part</li><li>Per-profile accounts</li></ul>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+        <h3>Discover</h3>
+        <p>Trending titles and what’s new on each streaming service, powered by TMDB.</p>
+        <ul><li>See instantly what you already own</li><li>Request missing titles through Overseerr or Jellyseerr</li><li>Region-aware</li></ul>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3 6"/></svg></div>
+        <h3>Profiles</h3>
+        <p>Everyone gets their own servers, playlists, history and sync, behind an optional PIN.</p>
+        <ul><li>Kids profiles</li><li>Fast switching from the home screen</li></ul>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></div>
+        <h3>Built for TV</h3>
+        <p>Designed for the remote first, with a phone layout that feels at home too.</p>
+        <ul><li>Google TV Continue Watching row</li><li>In-app updates with stable and beta channels</li><li>Plugin support for new sources</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="live" style="background:var(--bg2);border-block:1px solid var(--edge)">
+  <div class="wrap split">
+    <div>
+      <h2>Live TV with a real guide</h2>
+      <p class="lead">Add Xtream Codes or M3U playlists with XMLTV guides. Browse a full programme grid, jump back with catch-up, and set reminders for what’s on later.</p>
+      <div class="chips"><span>Full EPG grid</span><span>Catch-up</span><span>Favourites &amp; groups</span><span>Reminders</span><span>Guide time shift</span><span>Multiple playlists</span><span>Auto-updating</span></div>
+    </div>
+    <div class="guide" aria-hidden="true">
+      <div class="g-head"><span></span><span>19:00</span><span>19:30</span><span>20:00</span><span>20:30</span></div>
+      <div class="g-row"><div class="g-ch">101 News</div><div class="g-progs"><div class="now" style="flex:2">Evening News</div><div style="flex:2">World Tonight</div></div></div><div class="g-row"><div class="g-ch">102 Sport</div><div class="g-progs"><div class="now" style="flex:3">Match Day Live</div><div style="flex:1">Highlights</div></div></div><div class="g-row"><div class="g-ch">103 Movies</div><div class="g-progs"><div class="now" style="flex:4">The Long Voyage</div></div></div><div class="g-row"><div class="g-ch">104 Docs</div><div class="g-progs"><div class="cu" style="flex:1">Northern Lights</div><div class="now" style="flex:2">Deep Ocean</div><div style="flex:1">Wild Coast</div></div></div><div class="g-row"><div class="g-ch">105 Kids</div><div class="g-progs"><div class="now" style="flex:2">Cartoon Hour</div><div style="flex:2">Story Time</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="wrap">
+    <h2>Where Runic is going</h2>
+    <p class="lead">Runic is in active development, with new beta builds arriving regularly. Here’s what’s in progress and what’s planned.</p>
+    <div class="road">
+      <div class="stage now">
+        <span class="tag">In progress</span>
+        <ul>
+          <li><b>Richer title pages</b><span>IMDb, Rotten Tomatoes and TMDB scores, cast and crew, and full media info</span></li>
+          <li><b>Live TV player upgrades</b><span>Buffer control, auto-reconnect, stream info, recent channels and a sleep timer</span></li>
+          <li><b>Web configuration</b><span>Set Runic up from your browser, with now playing, history and viewing statistics</span></li>
+        </ul>
+      </div>
+      <div class="stage next">
+        <span class="tag">Next</span>
+        <ul>
+          <li><b>Version picker and filters</b><span>Choose 4K or 1080p and editions; browse by genre and decade</span></li>
+          <li><b>Configurable poster badges</b><span>Scores, 4K, HDR, Atmos, subtitles and editions on every card</span></li>
+          <li><b>Better subtitles and seeking</b><span>Subtitle styling and thumbnail previews while you scrub</span></li>
+          <li><b>Channel management</b><span>Rename, renumber and hide channels; parental controls</span></li>
+        </ul>
+      </div>
+      <div class="stage later">
+        <span class="tag">Later</span>
+        <ul>
+          <li><b>Jellyfin and Emby</b><span>Connect even more of your servers</span></li>
+          <li><b>Backup and restore</b><span>Move your setup to a new device in seconds</span></li>
+          <li><b>Voice search</b><span>Ask your TV to find and play a title</span></li>
+          <li><b>Themes and screensaver</b><span>Make Runic yours</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="install" style="padding-top:0">
+  <div class="wrap">
+    <h2>Install in a few minutes</h2>
+    <div class="steps">
+      <div class="step"><h3>Download</h3><p>Get the latest <code>runic-&lt;version&gt;.apk</code> from the releases page. One APK covers TV and phone.</p></div>
+      <div class="step"><h3>Sideload</h3><p>Install it with a downloader app on your TV, or from a computer with <code>adb install runic-&lt;version&gt;.apk</code>.</p></div>
+      <div class="step"><h3>Stay current</h3><p>Runic checks for new versions itself. Pick the stable or beta channel in Settings › About &amp; updates.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <img src="assets/logo.svg" alt="">
+    <h2>Press play on everything.</h2>
+    <p class="lead">Runic is free to download, with signed builds and a checksum for every release.</p>
+    <a class="btn primary" href="https://github.com/OdinHex/Runic-releases/releases">Get Runic</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>Runic</span><a href="https://github.com/OdinHex/Runic-releases/releases">Releases</a></div>
+</footer>
+
+</body>
+</html>

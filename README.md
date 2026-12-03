@@ -2,6 +2,8 @@
 
 # Runic releases
 
+Website: **https://odinhex.github.io/Runic-releases/**
+
 Signed release builds of **Runic**, a media and IPTV player for Android TV, Google TV and Android phones.
 
 - **Install:** download the latest `runic-<version>.apk` from [Releases](../../releases) and sideload it
