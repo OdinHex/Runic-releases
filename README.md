@@ -6,7 +6,16 @@ Signed release builds of **Runic** for Android TV, Google TV and Android phones.
 
 ## Install
 
-1. Download the latest `runic-<version>.apk` from [Releases](../../releases). The same APK works on TV and phone.
+1. Download the APK for your device from the latest [release](../../releases). Each works on both TV and phone:
+
+   | File | For |
+   | --- | --- |
+   | `runic-<version>-arm64-v8a.apk` | Most TV boxes, Google TV devices and phones (64-bit ARM) |
+   | `runic-<version>-armeabi-v7a.apk` | Older or low-cost 32-bit ARM devices |
+   | `runic-<version>-x86_64.apk` | Emulators and x86 devices |
+   | `runic-<version>.apk` | Any device (larger download) |
+
+   Not sure which one? Use `arm64-v8a`. If it won't install, use the universal `runic-<version>.apk`. The in-app updater picks the right file by itself.
 2. Install it:
    - **TV:** open the APK with a downloader or file manager app, and allow it to install unknown apps when asked.
    - **From a computer:** `adb install runic-<version>.apk`
