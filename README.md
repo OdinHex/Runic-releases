@@ -39,4 +39,10 @@ shasum -a 256 -c runic-<version>.apk.sha256
 
 Every release is signed with the same key, so Android only accepts updates that genuinely come from Runic.
 
-This repository only hosts builds; it contains no source code.
+Each release also carries its source as `runic-<version>-source.tar.gz`.
+
+## Legal
+
+Runic is a media player. It hosts, stores, provides and sells no films, shows, channels or other content, and has no partners who do. Everything you watch comes from servers, playlists and services that you add. You're responsible for having the right to watch what you add. Runic isn't affiliated with or endorsed by any of the services it works with; their names and logos belong to their owners.
+
+[Legal notice](https://odinhex.github.io/RunicPlayer/legal.html) · [Privacy notice](https://odinhex.github.io/RunicPlayer/legal.html#privacy) · [Report a problem](../../issues) (issues are public: leave out addresses and passwords)
